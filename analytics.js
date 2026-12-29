@@ -3,6 +3,33 @@
   if (location.origin !== 'https://hilopio.github.io') return;
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
   if (!['/', '/cv', '/resume'].includes(path)) return;
+  // Use GoatCounter's own opt-out flag, even when its script is unavailable.
+  function applyPreference(event) {
+    const hash = location.hash;
+    if (hash !== '#no-stats' && hash !== '#toggle-goatcounter') return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    const ru = document.documentElement.lang === 'ru';
+    const notice = document.createElement('output');
+    notice.style.cssText = 'position:fixed;top:76px;left:50%;transform:translateX(-50%);background:#fafbfd;color:#172131;padding:10px 16px;border-radius:8px;text-align:center;width:max-content;max-width:90vw;z-index:10';
+    try {
+      if (hash === '#toggle-goatcounter' && localStorage.getItem('skipgc') === 't') {
+        localStorage.removeItem('skipgc');
+        if (!event) return false;
+        location.reload();
+        return true;
+      }
+      localStorage.setItem('skipgc', 't');
+      notice.textContent = ru ? 'Визиты из этого браузера не учитываются' : 'Visits from this browser are excluded';
+    } catch {
+      notice.textContent = ru ? 'Браузер не разрешил сохранить настройку' : 'Browser storage is disabled';
+    }
+    document.body.append(notice);
+    setTimeout(() => notice.remove(), 8000);
+    return true;
+  }
+  addEventListener('hashchange', applyPreference);
+  if (applyPreference()) return;
+  try { if (localStorage.getItem('skipgc') === 't') return; } catch { return; }
   window.goatcounter = {path, no_events: true};
   const script = document.createElement('script');
   script.src = 'https://gc.zgo.at/count.js';
