@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Gleb Nikolaev, ML Research Engineer">Глеб Николаев, ML Research Engineer</title>
+<link rel="canonical" href="https://hilopio.github.io/">
+<meta name="description" data-en-content="Gleb Nikolaev. Machine learning research and engineering, language and multimodal models, computer vision. Projects, skills and contact information." content="Глеб Николаев. Исследования и разработка в машинном обучении, языковые и мультимодальные модели, компьютерное зрение. Проекты, навыки и контакты.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="grids.js"></script>
+<script defer src="scenes.js"></script>
+<script defer src="gallery.js"></script>
+<script defer src="analytics.js"></script>
+</head>
+<body>
+<main>
+<section id="site" aria-labelledby="name">
+ <header>
+  <button type="button" id="open-about" aria-haspopup="dialog" aria-controls="about" aria-expanded="false">
+   <svg width="15" height="17" viewBox="0 0 19 21" fill="currentColor" aria-hidden="true"><use href="#chevron" transform="translate(19 0) rotate(90)"/></svg>
+   <span data-en="About me">Обо мне</span>
+  </button>
+  <button type="button" id="open-controls" aria-haspopup="dialog" aria-controls="controls" aria-expanded="false" aria-label="Панель управления" data-en-label="Control panel"></button>
+  <div class="language" role="group" aria-label="Язык" data-en-label="Language">
+   <button type="button" lang="ru" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
+   <span aria-hidden="true">/</span>
+   <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+  </div>
+  <button type="button" id="pause" aria-label="Остановить анимацию">
+   <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+    <circle cx="16" cy="16" r="15" stroke="currentColor" fill="none" stroke-width="1"/>
+    <path d="M12 10.5h2.5v11H12zm5.5 0H20v11h-2.5z" fill="currentColor"/>
+   </svg>
+  </button>
+ </header>
+ <div id="bio">
+   <img id="portrait" src="gleb.webp" alt="" width="640" height="640" fetchpriority="high">
+   <div class="identity">
+   <h1 id="name" data-en="Gleb Nikolaev">Глеб Николаев</h1>
+   <p class="role" lang="en">ML Research Engineer</p>
+   </div>
+   <p class="intro" data-en="I work in machine learning R&amp;D. I read papers, run experiments, and train and apply LLMs/VLMs and other deep learning models.">Занимаюсь R&amp;D в машинном обучении. Читаю статьи, ставлю эксперименты, обучаю и применяю LLM/VLM и другие DL-подходы.</p>
+   <div class="links" role="group" data-en-label="Contacts" aria-label="Контакты">
+    <div class="contact-pair">
+     <a href="mailto:Nickolaev.Gleb03@yandex.ru"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1 3h16v12H1z M2 4l7 6 7-6"/></svg><span data-en="Email">Почта</span></a>
+     <button type="button" aria-label="Скопировать почту" data-en-label="Copy email address">
+      <svg class="sheets" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="10.5" rx="1.8"/><path stroke-linecap="round" d="M4.2 13H4a1.8 1.8 0 0 1-1.8-1.8V4A1.8 1.8 0 0 1 4 2.2h7A1.8 1.8 0 0 1 12.8 4v.3"/></svg>
+      <svg class="check" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10 4 4 9-9"/></svg>
+     </button>
+     <span class="contact-tip" role="status">Nickolaev.Gleb03@yandex.ru</span>
+    </div>
+    <div class="contact-pair">
+     <a href="https://t.me/Hilopio"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1 8l16-6-3 14-6-5 5-5-7 4z M8 11v4l2-2"/></svg>Telegram</a>
+     <button type="button" aria-label="Скопировать ссылку на Telegram" data-en-label="Copy Telegram link">
+      <svg class="sheets" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="10.5" rx="1.8"/><path stroke-linecap="round" d="M4.2 13H4a1.8 1.8 0 0 1-1.8-1.8V4A1.8 1.8 0 0 1 4 2.2h7A1.8 1.8 0 0 1 12.8 4v.3"/></svg>
+      <svg class="check" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10 4 4 9-9"/></svg>
+     </button>
+     <span class="contact-tip" role="status">https://t.me/Hilopio</span>
+    </div>
+    <div class="contact-pair">
+     <a href="https://github.com/Hilopio"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 4L1 9l5 5M12 4l5 5-5 5M10 2L8 16"/></svg>GitHub</a>
+     <button type="button" aria-label="Скопировать ссылку на GitHub" data-en-label="Copy GitHub link">
+      <svg class="sheets" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="10.5" rx="1.8"/><path stroke-linecap="round" d="M4.2 13H4a1.8 1.8 0 0 1-1.8-1.8V4A1.8 1.8 0 0 1 4 2.2h7A1.8 1.8 0 0 1 12.8 4v.3"/></svg>
+      <svg class="check" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10 4 4 9-9"/></svg>
+     </button>
+     <span class="contact-tip" role="status">https://github.com/Hilopio</span>
+    </div>
+   </div>
+ </div>
+ <a href="#projects" class="scroll">
+   <span data-en="Projects">Проекты</span>
+   <svg width="21" height="19" viewBox="0 0 21 19" fill="currentColor" aria-hidden="true"><g id="chevron"><path id="step" d="M0 1h3v2h3v2h3v2h3V5h3V3h3V1h3v3h-3v2h-3v2h-3v2H9V8H6V6H3V4H0Z"/><use href="#step" y="7"/></g></svg>
+ </a>
+ <dialog id="controls" aria-labelledby="controls-title">
+  <div class="control-title">
+   <h2 id="controls-title" data-en="Control panel">Панель управления</h2>
+   <button id="close-controls" type="button" aria-label="Закрыть" data-en-label="Close" autofocus>
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" aria-hidden="true">
+     <circle cx="16" cy="16" r="15"/><path d="M11 11l10 10M21 11L11 21" stroke-width="1.5"/>
+    </svg>
+   </button>
+  </div>
+  <p class="secret" data-en="A random click, a sense of symmetry, or a peek at the source code — whatever brought you here, you’re in charge now.">Случайный клик, чувство симметрии или код страницы — что бы тебя сюда ни привело, теперь ты тут главный.</p>
+  <div class="daylight">
+   <label for="time-of-day" data-en="Time of day">Время суток</label>
+   <div class="stops">
+    <input id="time-of-day" type="range" min="0" max="3" step="1" value="0">
+    <div class="times">
+     <button type="button" tabindex="-1" data-en="Morning">Утро</button>
+     <button type="button" tabindex="-1" data-en="Day">День</button>
+     <button type="button" tabindex="-1" data-en="Evening">Вечер</button>
+     <button type="button" tabindex="-1" data-en="Night">Ночь</button>
+    </div>
+   </div>
+  </div>
+  <div class="setting">
+   <label for="birds" data-en="Bird count">Число птиц</label>
+   <div class="stepper">
+    <button type="button" aria-label="Убрать птицу" data-en-label="Remove a bird">−</button>
+    <input id="birds" type="number" inputmode="numeric" min="0" max="100" step="1" value="3">
+    <button type="button" aria-label="Добавить птицу" data-en-label="Add a bird">+</button>
+   </div>
+  </div>
+  <div class="setting">
+   <label for="cable-speed"><span data-en="Cable car speed">Скорость канатки</span> <small>px/s</small></label>
+   <div class="stepper">
+    <button type="button" aria-label="Замедлить канатку" data-en-label="Slow down">−</button>
+    <input id="cable-speed" type="number" inputmode="text" min="-100" max="100" step="0.1" value="5">
+    <button type="button" aria-label="Ускорить канатку" data-en-label="Speed up">+</button>
+   </div>
+  </div>
+  <button type="button" id="reset-controls" data-en="Reset settings">Сбросить настройки</button>
+ </dialog>
+
+ <figure><canvas role="img" data-en-label="Sparrow Hills, Moscow State University, the cable car and a boat on the Moskva River" aria-label="Воробьёвы горы, МГУ, канатная дорога и теплоход на Москве-реке"></canvas></figure>
+</section>
+ <dialog id="night" aria-label="Ночь" data-en-label="Night">
+  <button type="button" aria-label="Вернуть свет" data-en-label="Turn the lights back on" autofocus></button>
+ </dialog>
+ <dialog id="about" aria-labelledby="about-title">
+  <div class="sheet">
+   <div class="sheet-heading">
+    <h2 id="about-title" data-en="About me">Обо мне</h2>
+    <button id="close-about" type="button" aria-label="Закрыть" data-en-label="Close" autofocus>
+     <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="16" cy="16" r="15"/><path d="M11 11l10 10M21 11L11 21" stroke-width="1.5"/>
+     </svg>
+    </button>
+   </div>
+   <p class="story" data-en="I love math, especially when it makes it into production. I enjoy following cutting-edge AI research and figuring out how the world’s leading labs design and train their models. And how to do it on a smaller scale. I helped raise Alice at Yandex and did research at the MSU AI Center.">Люблю математику, особенно когда она находит применение в проде. Мне нравится следить за передовыми исследованиями в AI и разбираться в том, как устроены и обучаются модели в ведущих лабораториях мира. И в том, как это может быть реализовано в меньших масштабах. Я растил Алису в Яндексе и занимался исследованиями в Центре ИИ МГУ.</p>
+   <section class="record">
+    <h3 data-en="Education">Образование</h3>
+    <div class="entry">
+     <span class="period">2025 — 2027</span>
+     <div><strong data-en="MSU, MSc in progress">ВМК МГУ, магистратура</strong>
+     <p data-en="Computer Vision, Graphics and Image Processing">Компьютерное зрение, графика и обработка изображений</p></div>
+    </div>
+    <div class="entry">
+     <span class="period">2021 — 2025</span>
+     <div><strong data-en="MSU, BSc with honors">ВМК МГУ, бакалавриат с отличием</strong>
+     <p data-en="Department of Mathematical Physics">Кафедра математической физики</p>
+     <a class="out" href="https://cs.msu.ru/news/4270" data-en="First prize in the faculty’s thesis competition">Первое место в конкурсе выпускных работ ВМК</a></div>
+    </div>
+   </section>
+   <section class="record">
+    <div class="experience-heading">
+     <h3 data-en="Experience">Опыт работы</h3>
+     <span id="experience-total" data-en="3 years 7 months">3 года 7 месяцев</span>
+    </div>
+    <div class="entry">
+     <span class="period" data-en="Jun 2025 — Dec 2026">Июн 2025 — Дек 2026</span>
+     <div><strong data-en="MSU AI Center">Центр ИИ МГУ</strong><p data-en="Computer Vision Researcher, PRIMO">Исследователь компьютерного зрения, PRIMO</p></div>
+    </div>
+    <div class="entry">
+     <span class="period" data-en="Aug — Nov 2026">Авг — Ноя 2026</span>
+     <div><strong data-en="Yandex, Alice">Яндекс, Алиса</strong><p data-en="ML Engineering Intern, VLM fine-tuning">Стажёр ML-разработчик, дообучение VLM</p></div>
+    </div>
+    <div class="entry">
+     <span class="period" data-en="Mar 2024 — Oct 2025">Мар 2024 — Окт 2025</span>
+     <div><strong data-en="Faculty of Computational Mathematics and Cybernetics, MSU">ВМК МГУ</strong><p data-en="Junior Computer Vision Researcher">Младший исследователь компьютерного зрения</p></div>
+    </div>
+   </section>
+   <section id="skills" class="record">
+    <h3 data-en="Skills">Навыки</h3>
+    <dl class="skills">
+     <div>
+      <dt data-en="Programming languages">Языки программирования</dt>
+      <dd>Python, C++, C, C#, Bash</dd>
+     </div>
+     <div>
+      <dt data-en="ML and data analysis">ML и анализ данных</dt>
+      <dd>PyTorch, PyTorch Lightning, scikit-learn, NumPy, SciPy, pandas, Numba, Optuna, Matplotlib, Jupyter</dd>
+     </div>
+     <div>
+      <dt data-en="LLMs and VLMs">LLM и VLM</dt>
+      <dd data-en="Hugging Face Transformers, Tokenizers, Looped Transformers, MoE, MTP, quantization, prompt engineering, chain-of-thought (CoT), few-shot learning, embeddings">Hugging Face Transformers, Tokenizers, Looped Transformers, MoE, MTP, квантование, prompt engineering, chain-of-thought (CoT), few-shot learning, embeddings</dd>
+     </div>
+     <div>
+      <dt data-en="Training and fine-tuning">Обучение и дообучение</dt>
+      <dd data-en="Pre-training, supervised fine-tuning (SFT), instruction tuning, cold start, LoRA, synthetic data generation, filtering and verification">Pre-training, supervised fine-tuning (SFT), instruction tuning, cold start, LoRA, генерация, фильтрация и верификация синтетических данных</dd>
+     </div>
+     <div>
+      <dt data-en="Experiments and evaluation">Эксперименты и оценка моделей</dt>
+      <dd data-en="Experimental design, ablation studies, hyperparameter optimization, benchmark development, LLM-as-a-judge, pass@k">Дизайн экспериментов, ablation studies, подбор гиперпараметров, разработка бенчмарков, LLM-as-a-judge, pass@k</dd>
+     </div>
+     <div>
+      <dt data-en="AI agents and tools">AI-агенты и инструменты</dt>
+      <dd>Tool calling, MCP, multi-agent systems, RAG</dd>
+     </div>
+     <div>
+      <dt data-en="Inference optimization">Оптимизация инференса</dt>
+      <dd data-en="Mixed precision, FlashAttention, model compilation in PyTorch">Mixed precision, FlashAttention, компиляция моделей в PyTorch</dd>
+     </div>
+     <div>
+      <dt data-en="Parallel computing">Параллельные вычисления</dt>
+      <dd>CUDA, OpenMP, MPI</dd>
+     </div>
+     <div>
+      <dt data-en="Model architectures">Архитектуры моделей</dt>
+      <dd>Transformers, CNN, RNN, Scientific AI (PINN, FNO)</dd>
+     </div>
+     <div>
+      <dt data-en="Software development">Разработка ПО</dt>
+      <dd data-en="FastAPI, CLI, pytest, publishing packages to PyPI, uv, CMake">FastAPI, CLI, pytest, публикация пакетов на PyPI, uv, CMake</dd>
+     </div>
+     <div>
+      <dt data-en="Infrastructure and MLOps">Инфраструктура и MLOps</dt>
+      <dd>Linux, Git, Docker, MLflow, ONNX Runtime, Apache Airflow, PostgreSQL, Hadoop</dd>
+     </div>
+     <div>
+      <dt data-en="Computer Vision Libraries">Библиотеки компьютерного зрения</dt>
+      <dd>OpenCV, Kornia, torchvision, Albumentations, Pillow, scikit-image, Ultralytics YOLO, timm</dd>
+     </div>
+     <div>
+      <dt data-en="Computer vision">Компьютерное зрение</dt>
+      <dd>Image classification, object detection, semantic segmentation, instance segmentation, feature matching, image registration, image stitching, medical and scientific imaging</dd>
+     </div>
+     <div>
+      <dt data-en="Image geometry and 3D">Геометрия изображений и 3D</dt>
+      <dd>Camera calibration, epipolar geometry, homography estimation, RANSAC, Structure from Motion (SfM), 3D reconstruction</dd>
+     </div>
+     <div>
+      <dt data-en="Statistics and classical ML">Статистика и классический ML</dt>
+      <dd data-en="Mathematical statistics, Bayesian methods, clustering, time series analysis, multi-armed bandits">Математическая статистика, байесовские методы, кластеризация, анализ временных рядов, многорукие бандиты</dd>
+     </div>
+     <div>
+      <dt data-en="Mathematics and optimization">Математика и оптимизация</dt>
+      <dd data-en="Linear algebra, numerical methods, convex and nonlinear optimization with autograd, mathematical physics, Fourier analysis, signal processing">Линейная алгебра, численные методы, выпуклая и нелинейная оптимизация с autograd, математическая физика, Фурье-анализ, обработка сигналов</dd>
+     </div>
+     <div>
+      <dt data-en="Research">Исследования</dt>
+      <dd data-en="Literature review, paper reproduction, scientific visualization, scientific writing, LaTeX, conference presentations">Обзор литературы, воспроизведение результатов статей, научная визуализация, написание статей, LaTeX, доклады на конференциях</dd>
+     </div>
+     <div>
+      <dt data-en="Other">Прочее</dt>
+      <dd data-en="English C1, Claude Code, Codex">Английский C1, Claude Code, Codex</dd>
+     </div>
+    </dl>
+   </section>
+  </div>
+ </dialog>
+<div class="page">
+ <section id="projects">
+  <div class="spread overview">
+   <h2 data-en="Projects">Проекты</h2>
+   <div class="filters" role="group" data-en-label="Filter projects" aria-label="Фильтр проектов">
+    <button data-filter="all" aria-pressed="true" data-en="All">Все</button>
+    <button data-filter="research" aria-pressed="false" data-en="Research">Исследования</button>
+    <button data-filter="work" aria-pressed="false" data-en="Work">Работа</button>
+    <button data-filter="experiment" aria-pressed="false" data-en="Experiments">Эксперименты</button>
+   </div>
+  </div>
+  <div id="works">
+   <article class="spread" data-kind="research">
+    <div class="art primo"><img alt="" src="primo.svg" width="72" height="48" loading="lazy"></div>
+    <div class="copy">
+     <div class="meta" data-en="MSU AI Center, ACM Multimedia 2026, Demo Track">Центр ИИ МГУ, ACM Multimedia 2026, Demo Track</div>
+     <h3>PRIMO</h3>
+     <p data-en="I built a tool for stitching microscopy images into panoramas. It uses neural networks to match features across images and can assemble up to 288 tiles, even when their order is unknown.">Разработал инструмент для сборки панорам из микроскопических снимков. Он находит общие точки на кадрах с помощью нейросетей и объединяет до 288 снимков, даже если порядок съёмки неизвестен.</p>
+     <p data-en="I maintain the Python library and desktop app. A lab at Moscow State University uses the web demo.">Поддерживаю Python-библиотеку и десктопное приложение. Веб-демо использует одна из лабораторий МГУ.</p>
+     <div class="refs"><a class="out" href="https://try-primo.com/" data-en="Demo">Демо</a><a class="out" href="https://github.com/Hilopio/PRIMO">GitHub</a><a class="out" href="https://doi.org/10.1145/3767308.3839008" data-en="Paper">Статья</a><a class="out" href="https://pypi.org/project/primo-stitch/">PyPI</a></div>
+    </div>
+   </article>
+   <article class="spread" data-kind="work">
+    <div class="art alice"><img alt="" src="alice.svg" width="72" height="48" loading="lazy"></div>
+    <div class="copy">
+     <div class="meta" data-en="Yandex, internship on the Alice team">Яндекс, стажировка в команде Алисы</div>
+     <h3 data-en="Teaching Alice when to call a tool">Когда Алисе нужен инструмент</h3>
+     <p data-en="I trained a model to decide when it needed an external tool to answer a user’s question. I generated and verified reference answers, ran supervised fine-tuning and compared models on a manually labeled dataset.">Научил модель определять, когда для ответа нужен внешний инструмент. Генерировал и проверял эталонные ответы на реплики пользователей, провёл SFT и сравнил модели на размеченной вручную выборке.</p>
+     <p data-en="Weighted recall on the validation set rose from 0.05 to 0.35 with no loss in precision or response quality.">Взвешенный recall на валидации вырос с 0,05 до 0,35 без снижения precision и качества ответов.</p>
+    </div>
+   </article>
+   <article class="spread" data-kind="research">
+    <div class="art data"><img alt="" src="data.svg" width="72" height="48" loading="lazy"></div>
+    <div class="copy">
+     <div class="meta" data-en="Microscopy, open data">Микроскопия, открытые данные</div>
+     <h3>PanoMic</h3>
+     <p data-en="My colleagues and I released 5,549 images for evaluating panorama stitching methods. The dataset includes geological samples, electron microscopy images and synthetic scenes.">Вместе с коллегами опубликовал 5 549 изображений для проверки методов сборки панорам. В набор вошли снимки геологических образцов, данные электронной микроскопии и синтетические сцены.</p>
+     <div class="refs"><a class="out" href="https://doi.org/10.6084/m9.figshare.31069780.v1" data-en="Dataset on Figshare">Данные на Figshare</a></div>
+    </div>
+   </article>
+   <article class="spread" data-kind="experiment">
+    <div class="art terminal"><img alt="" src="terminal.svg" width="72" height="48" loading="lazy"></div>
+    <div class="copy">
+     <div class="meta" data-en="Personal project, prototype">Личный проект, прототип</div>
+     <h3 data-en="T-Investments integration">Интеграция с Т‑Инвестициями</h3>
+     <p data-en="I built a service with FastAPI and PostgreSQL, scheduled jobs with Airflow and used Docker for deployment. I tested the prototype locally without placing live trades.">Собрал сервис на FastAPI и PostgreSQL. Для запуска задач по расписанию использовал Airflow, для развёртывания — Docker. Тестировал прототип локально без реальных сделок.</p>
+    </div>
+   </article>
+   <article class="spread" data-kind="experiment">
+    <div class="art bandit"><img alt="" src="bandit.svg" width="72" height="48" loading="lazy"></div>
+    <div class="copy">
+     <div class="meta" data-en="Collaborative experiment">Совместный эксперимент</div>
+     <h3 data-en="Multi-armed bandits for ETF selection">Многорукий бандит для ETF</h3>
+     <p data-en="I helped a research group explore how multi-armed bandit algorithms could be used to select exchange-traded funds.">Помогал исследовательской группе изучать, как выбирать между биржевыми фондами с помощью алгоритмов многорукого бандита.</p>
+    </div>
+   </article>
+  </div>
+ </section>
+ <footer><a href="#site"><span data-en="Back to top">Наверх </span><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 11l6-6 6 6"/></svg></a><a href="mailto:Nickolaev.Gleb03@yandex.ru">Nickolaev.Gleb03@yandex.ru</a></footer>
+</div>
+</main>
+</body></html>
