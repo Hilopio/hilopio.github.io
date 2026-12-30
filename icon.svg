@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
  <defs>
   <linearGradient id="sky" x2="0" y2="1">
-   <stop stop-color="#90b8eb"/>
-   <stop offset=".56" stop-color="#f3e5ee"/>
-   <stop offset="1" stop-color="#ffcd9e"/>
+   <stop stop-color="#bb9bef"/>
+   <stop offset="1" stop-color="#ffbe95"/>
   </linearGradient>
  </defs>
- <rect width="16" height="16" rx="3" fill="url(#sky)"/>
- <path fill="#141b2a" fill-rule="evenodd" shape-rendering="crispEdges" d="M7 1h2v3h1v2h1v5h1V8h2v3h1v3H1v-3h1V8h2v3h1V6h1V4h1zM6 7v5h1V7zM9 7v5h1V7z"/>
+ <circle cx="8" cy="8" r="7.8" fill="url(#sky)"/>
+ <path fill="#30204c" fill-rule="evenodd" d="M.8 6q4.4-1.1 7 2.2 1.8-4 7.7-4.1-5.8 3.2-7.3 8.3Q6 8.6.8 6Z"/>
 </svg>
