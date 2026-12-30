@@ -25,10 +25,8 @@ button:focus-visible,a:focus-visible{outline:2px solid;outline-offset:3px}
 #pause{width:44px;height:44px;display:grid;place-items:center;color:#142030;border-radius:50%}
 #pause svg{border-radius:50%}
 #pause:hover svg{background:#ffffff40}
-figure{margin:0;width:100%;overflow-x:hidden}
-canvas{display:block;width:100%;height:auto;cursor:zoom-in}
-figure.zoom{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
-figure.zoom canvas{cursor:zoom-out}
+figure{margin:0;width:100%}
+canvas{display:block;width:100%;height:auto}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(38px,4.6vw,74px);letter-spacing:-.064em;font-weight:555;line-height:1.04}
 .role{font-size:clamp(20px,2vw,29px);letter-spacing:-.044em;font-weight:410;color:#333d50;margin:5px 0 0}

@@ -24,7 +24,6 @@ function setLanguage(lang){
  for(const button of languages)button.setAttribute('aria-pressed',String(button.dataset.language===lang));
  pauseLabel();
  timeLabel();
- zoomLabel();
 }
 for(const button of languages){
  button.onclick=()=>{
@@ -105,7 +104,7 @@ $('#close-controls').onclick=()=>closeControls();
 document.addEventListener('click',e=>{
  if(!controls.open||night.open||night.contains(e.target))return;
  if(controls.contains(e.target)||trigger.contains(e.target))return;
- if(!e.target.closest('header .language,#pause,canvas'))closeControls(false);
+ if(!e.target.closest('header .language,#pause'))closeControls(false);
 });
 
 function paint(item,canvas,pitch){
@@ -126,46 +125,22 @@ function paint(item,canvas,pitch){
  if(prev)prev.set(cells);else item.prev=cells.slice();
 }
 function fit(item){
- const available=figure.clientWidth;
+ const width=figure.clientWidth;
  const dpr=window.devicePixelRatio||1;
  // Keep cell size independent of the number of visible rows.
  const cellHeight=innerHeight*.00175;
- const columns=Math.max(512,Math.min(1536,Math.round(available/cellHeight/16)*16));
+ const columns=Math.max(512,Math.min(1536,Math.round(width/cellHeight/16)*16));
  if(item.scene?.W!==columns)item.scene=landscape(columns);
  const {W,H}=item.scene;
- const zoom=figure.classList.contains('zoom');
- const width=zoom?Math.max(W*2.5,available*1.6):available;
  // Integrate in grid cells using the actual size of one cell in CSS pixels.
  item.cellsPerPixel=W/width;
  const exact=width*dpr/W;
  item.pitch=Math.min(8,Math.max(3,Math.ceil(exact)));
  item.prev=null;
  canvas.width=item.pitch*W;canvas.height=item.pitch*H;
- canvas.style.width=zoom?width+'px':'100%';
  paint(item,canvas,item.pitch);
 }
 
-function zoomAt(at){
- const previousBottom=hero.getBoundingClientRect().bottom;
- const zoom=figure.classList.toggle('zoom');
- fit(item);
- figure.scrollLeft=zoom?at*canvas.clientWidth-figure.clientWidth/2:0;
- const bottom=hero.getBoundingClientRect().bottom;
- if(bottom>innerHeight||previousBottom<=innerHeight+1){
-   window.scrollBy({top:bottom-Math.min(previousBottom,innerHeight),behavior:'instant'});
- }
- zoomLabel();
-}
-function zoomLabel(){
- const zoom=figure.classList.contains('zoom');
- canvas.title=document.documentElement.lang==='en'
-   ?(zoom?'Zoom out':'Zoom in')
-   :(zoom?'Общий план':'Увеличить панораму');
-}
-canvas.onclick=e=>{
- const bounds=canvas.getBoundingClientRect();
- zoomAt((e.clientX-bounds.left)/bounds.width);
-};
 const panel=$('#about'),aboutButton=$('#open-about'),bio=$('#bio');
 const splitView=matchMedia('(min-width:981px)');
 function sizeAside(){
@@ -212,7 +187,7 @@ panel.addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{
  if(!panel.open||!splitView.matches||panel.contains(e.target))return;
- if(!e.target.closest('button,a,canvas'))closePanel();
+ if(!e.target.closest('button,a'))closePanel();
 });
 splitView.addEventListener('change',()=>{
  if(!panel.open)return;
@@ -290,7 +265,6 @@ addEventListener('keydown',e=>{
    return;
  }
  if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('#pause').click()}
- if(e.key==='Escape'&&figure.classList.contains('zoom'))zoomAt(.5);
 });
 // The canvas may just touch the viewport without any visible pixels.
 new IntersectionObserver(([entry])=>{
