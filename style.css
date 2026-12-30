@@ -176,6 +176,8 @@ html:has(#about[open]){overflow:hidden}
 .entry+.entry{margin-top:16px}
 .entry strong,.skills dt{font-weight:570}
 .entry p{color:#495467;margin-top:2px;font-size:.94em}
+.entry .job-title{color:#252f41;font-weight:450;text-wrap:pretty}
+.job-title+p{margin-top:5px;text-wrap:pretty}
 .period{font-size:.84em;color:#55637b;font-variant-numeric:tabular-nums;white-space:nowrap}
 .entry .out{margin-top:5px}
 .skills{display:grid;gap:16px;margin:0}
