@@ -32,14 +32,25 @@ panoDialog.addEventListener('keydown',e=>{
  showSample(sampleIndex+(e.key==='ArrowRight'?1:-1))
  if(e.target.closest('.strip'))samples[sampleIndex].focus({preventScroll:true})
 })
-for(const card of document.querySelectorAll('.card')){
- const dialog=document.getElementById(card.getAttribute('aria-controls'))
- card.onclick=()=>{
+// Keep the entry URL unchanged. Back dismisses the project, Forward reopens it.
+const cards=[...document.querySelectorAll('#works .card')]
+function syncProject(){
+ const id=history.state?.project
+ for(const card of cards){
+  const dialog=document.getElementById(card.getAttribute('aria-controls'))
+  if(dialog.id!==id){
+   if(dialog.open){
+    dialog.close()
+    card.focus({preventScroll:true})
+   }
+   continue
+  }
+  if(dialog.open)continue
   const from=card.getBoundingClientRect()
-  if(dialog.id==='panomic'&&!dialog.querySelector('.sample').hasAttribute('src'))samples[0].click()
+  if(dialog===panoDialog)showSample(sampleIndex)
   dialog.showModal()
-  dialog.scrollTop=0
-  if(motion.matches)return
+  dialog.querySelector('.split').scrollTop=0
+  if(motion.matches)continue
   const to=dialog.getBoundingClientRect()
   const x=from.left+from.width/2-to.left-to.width/2
   const y=from.top+from.height/2-to.top-to.height/2
@@ -48,8 +59,29 @@ for(const card of document.querySelectorAll('.card')){
    {transform:'none',opacity:1}
   ],{duration:270,easing:'cubic-bezier(.18,.8,.25,1)'})
  }
- dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 }
+function dismissProject(e){
+ e.preventDefault()
+ if(history.state?.project)history.back()
+}
+for(const card of cards){
+ const dialog=document.getElementById(card.getAttribute('aria-controls'))
+ card.onclick=()=>{
+  history.pushState({project:dialog.id},'')
+  syncProject()
+ }
+ dialog.addEventListener('cancel',dismissProject)
+ dialog.addEventListener('submit',dismissProject)
+ dialog.onclick=e=>{if(e.target===dialog)dismissProject(e)}
+ dialog.addEventListener('keydown',e=>{
+  if(!e.target.matches('.close')||!['PageDown','PageUp'].includes(e.key))return
+  e.preventDefault()
+  const body=dialog.querySelector('.split')
+  body.scrollBy(0,body.clientHeight*.9*(e.key==='PageDown'?1:-1))
+ })
+}
+window.addEventListener('popstate',syncProject)
+syncProject()
 })();
 
 (() => {
@@ -358,5 +390,5 @@ for(const card of document.querySelectorAll('.card')){
    e.preventDefault()
    if(!e.repeat)step(e.key==='ArrowRight'?1:-1)
  })
- card.addEventListener('click',()=>samples[visibleIndex()].click(),true)
+ card.addEventListener('click',e=>samples[e.detail===0?current:visibleIndex()].click(),true)
 })();

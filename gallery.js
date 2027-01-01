@@ -157,8 +157,12 @@ function syncPanel(){
  if(!show){
    if(panel.open){
      panel.close();
-     if(location.hash==='#projects')$('#projects').scrollIntoView();
-     else aboutButton.focus({preventScroll:true});
+     aboutButton.focus({preventScroll:true});
+     // Apply this after the browser restores the previous fragment.
+     const y=history.state?.profileReturnY;
+     if(Number.isFinite(y))requestAnimationFrame(()=>{
+       if(!panel.open)window.scrollTo({top:y,behavior:'instant'});
+     });
    }
    return;
  }
@@ -171,9 +175,19 @@ function syncPanel(){
  panel.scrollTop=location.hash==='#skills'?$('#skills').offsetTop-$('.sheet-heading').offsetHeight:0;
 }
 aboutButton.onclick=()=>{
+ history.replaceState({...history.state,profileReturnY:window.scrollY},'');
  history.pushState({fromCard:true},'', '#about');
  syncPanel();
 };
+// A restored #projects URL may belong to a visitor who scrolled back up.
+// Only an explicit click should scroll past the open profile.
+$('.scroll').addEventListener('click',e=>{
+ if(!panel.open||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+ e.preventDefault();
+ history.pushState(null,'','#projects');
+ syncPanel();
+ $('#projects').scrollIntoView();
+});
 function closePanel(){
  if(history.state?.fromCard)history.back();
  else{
