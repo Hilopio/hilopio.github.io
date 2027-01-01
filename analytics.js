@@ -68,8 +68,9 @@
     const link = event.target.closest('a');
     if (link?.matches('.contact-pair a, footer a[href^="mailto:"]')) {
       track('click-' + contactName(link));
-    } else if (link?.matches('#works .refs a')) {
-      const project = link.closest('article').querySelector('.art img').getAttribute('src').split('/').pop().split('.')[0];
+    } else if (link?.matches('#projects .project-resources a')) {
+      const id = link.closest('dialog').id;
+      const project = id === 'panomic' ? 'data' : id;
       track('project-' + project + '-' + link.hostname);
     }
   });

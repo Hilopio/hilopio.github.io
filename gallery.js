@@ -4,10 +4,10 @@ const media=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!media.matches,active=true,stamp=0,timer;
 const hero=$('#site'),figure=$('figure'),canvas=$('canvas');
 // The Russian HTML also works without JavaScript. Only leaf text and
-// localized attributes change so links, filters and layout stay intact.
+// localized attributes change so links and layout stay intact.
 const languages=document.querySelectorAll('[data-language]');
 const localized=[];
-for(const [key,attribute] of [['en',null],['en-label','aria-label'],['en-content','content'],['en-title','title']]){
+for(const [key,attribute] of [['en',null],['en-label','aria-label'],['en-content','content'],['en-title','title'],['en-description','data-description']]){
  for(const el of document.querySelectorAll('[data-'+key+']')){
    const ru=attribute?el.getAttribute(attribute):el.textContent;
    const en=el.getAttribute('data-'+key);
@@ -24,6 +24,7 @@ function setLanguage(lang){
  for(const button of languages)button.setAttribute('aria-pressed',String(button.dataset.language===lang));
  pauseLabel();
  timeLabel();
+ document.dispatchEvent(new Event('languagechange'));
 }
 for(const button of languages){
  button.onclick=()=>{
@@ -224,15 +225,6 @@ for(const button of document.querySelectorAll('.contact-pair button')){
  };
 }
 
-const filters=document.querySelectorAll('[data-filter]');
-const projects=document.querySelectorAll('[data-kind]');
-for(const button of filters){
- button.onclick=()=>{
-   const selected=button.dataset.filter;
-   for(const option of filters)option.setAttribute('aria-pressed',String(option===button));
-   for(const project of projects)project.hidden=selected!=='all'&&project.dataset.kind!==selected;
- };
-}
 function pauseLabel(){
  const b=$('#pause');
  const label=document.documentElement.lang==='en'

@@ -7,11 +7,13 @@
 <link rel="canonical" href="https://hilopio.github.io/">
 <meta name="description" data-en-content="Gleb Nikolaev. Machine learning research and engineering, language and multimodal models, computer vision. Projects, skills and contact information." content="Глеб Николаев. Исследования и разработка в машинном обучении, языковые и мультимодальные модели, компьютерное зрение. Проекты, навыки и контакты.">
 <link rel="icon" href="../icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../projects.css">
 <script defer src="../grids.js"></script>
 <script defer src="../scenes.js"></script>
-<script defer src="../gallery.js?v=2"></script>
-<script defer src="../analytics.js?v=2"></script>
+<script defer src="../gallery.js?v=3"></script>
+<script defer src="../projects.js"></script>
+<script defer src="../analytics.js?v=3"></script>
 </head>
 <body>
 <main>
@@ -254,53 +256,131 @@
  </dialog>
 <div class="page">
  <section id="projects">
-  <div class="spread overview">
-   <h2 data-en="Projects">Проекты</h2>
-   <div class="filters" role="group" data-en-label="Filter projects" aria-label="Фильтр проектов">
-    <button data-filter="all" aria-pressed="true" data-en="All">Все</button>
-    <button data-filter="research" aria-pressed="false" data-en="Research">Исследования</button>
-    <button data-filter="work" aria-pressed="false" data-en="Work">Работа</button>
-    <button data-filter="experiment" aria-pressed="false" data-en="Experiments">Эксперименты</button>
+  <h2 data-en="Projects">Проекты</h2>
+  <p class="project-intro" data-en="Here are some of my projects, what I did and what I achieved.">Тут можно посмотреть некоторые мои проекты, что я делал и чего удалось достичь.</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+<div id="works" class="featured"><button class="card violet" aria-haspopup="dialog" aria-controls="alice"><span class="drawing"><img alt="" src="../alice.svg"></span><span class="info"><strong data-en="SFT for Alice AI">SFT Алисы AI</strong><span data-en="Illustrating solutions to educational problems">Иллюстрации решения образовательных задачек</span></span><span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></button>
+<button class="card sand" aria-haspopup="dialog" aria-controls="primo"><span class="drawing"><img alt="" src="../primo.svg"></span><span class="info"><strong>PRIMO</strong><span data-en="A neural method for stitching planar panoramas">Нейросетевой метод сборки плоских панорам</span></span><span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></button>
+<button class="card mint" aria-haspopup="dialog" aria-controls="panomic"><span class="drawing"><img alt="" src="../data.svg"></span><span class="info"><strong>PanoMic</strong><span data-en="A dataset of image tiles for panorama stitching across microscopy domains">Датасет тайлов для сборки панорам из разных доменов микроскопии</span></span><span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></button></div>
+<dialog class="project-dialog" id="alice" aria-labelledby="name-0">
+ <div class="inside">
+  <form method="dialog"><button class="close" aria-label="Закрыть" data-en-label="Close" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+  <div class="caption"><div class="where" data-en="Yandex, Alice">Яндекс, Алиса</div><h2 id="name-0" data-en="When should Alice draw?">Когда Алисе стоит рисовать</h2></div>
+  <div class="split">
+   <div class="description">
+    <p data-en="At Yandex, my task was to teach the production version of Alice to use the drawing tool more often to illustrate solutions to educational problems.">В Яндексе мне было нужно научить продовую Алису чаще использовать tool рисования, чтобы добавлять иллюстрации в образовательные задачи.</p>
+    <p data-en="I generated, filtered and verified synthetic dialogues and chains of thought (CoT), ran supervised fine-tuning (SFT) and developed an evaluation pipeline to assess the quality of illustrations and whether they were needed.">Я генерировал, фильтровал, верифицировал синтетические диалоги и CoT, проводил SFT модельки, разрабатывал пайплайн оценки качества и нужности иллюстраций.</p>
+    <p><span data-en="Weighted recall rose from">Взвешенный recall вырос с</span> <strong data-en="0.05 to 0.35">0,05 до 0,35</strong> <span data-en="while precision and the VLM judge’s image quality score stayed the same.">при сохранении precision и VLM-judge метрики качества изображений.</span></p>
+   </div>
+   <figure>
+    <div class="stage violet">
+     <div class="question" data-en="Why does a median divide a triangle into two equal areas?">Почему медиана делит площадь треугольника пополам?</div>
+     <div class="answers" aria-live="polite">
+      <div class="example">
+       <div class="response" data-en="Let BM be a median of triangle ABC. Then AM = MC. Draw BH perpendicular to line AC. The triangles ABM and CBM share the same height BH. Since the area of a triangle is half the product of its base and height, the two triangles have equal areas.">Пусть BM — медиана треугольника ABC. Тогда AM&nbsp;=&nbsp;MC. Проведём из B перпендикуляр BH к прямой AC. Для треугольников ABM и CBM отрезок BH будет общей высотой. Поскольку площадь треугольника равна половине произведения основания на высоту, площади ABM и CBM равны.</div>
+      </div>
+      <div class="example" hidden>
+       <svg viewBox="0 0 330 164" role="img" aria-label="Медиана BM делит треугольник ABC на два треугольника одинаковой площади. Засечки отмечают равные основания AM и MC, пунктиром показана общая высота BH." data-en-label="Median BM divides triangle ABC into two triangles of equal area. Tick marks show equal bases AM and MC. The dashed line shows their shared height BH.">
+        <g stroke="#192237" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+         <path d="M25 133L108 24L165 133Z" fill="#9adbd0"/>
+         <path d="M165 133L108 24L305 133Z" fill="#ffce80"/>
+         <path d="M108 24V133" stroke-dasharray="5 5" stroke-width="2.1"/>
+         <path d="M108 120H121V133" fill="none" stroke-width="2"/>
+         <path d="M108 24L165 133" stroke="#6742ce" stroke-width="4"/>
+         <path d="M92 139l6 -12M232 139l6 -12"/>
+         <circle cx="165" cy="133" r="4.3" fill="#fffaf0"/>
+        </g>
+        <g fill="#192237" font-size="16" font-weight="570" text-anchor="middle">
+         <text x="25" y="154">A</text><text x="108" y="17">B</text><text x="305" y="154">C</text>
+         <text x="108" y="154">H</text><text x="165" y="154" fill="#5b34bd" font-weight="720">M</text>
+         <text x="81" y="103" font-size="20">S₁</text><text x="199" y="103" font-size="20">S₂</text>
+        </g>
+       </svg>
+       <div class="response"><span data-en="The bases AM and MC are equal and the height BH is shared. So">Основания AM и MC равны, высота BH общая. Значит,</span> <strong>S₁&nbsp;=&nbsp;S₂</strong>.</div>
+      </div>
+     </div>
+     <div class="switch" role="group" aria-label="Ответ Алисы до и после дообучения" data-en-label="Alice’s answer before and after fine-tuning">
+      <button aria-pressed="true" data-en="Before">До</button><button aria-pressed="false" data-en="After">После</button>
+     </div>
+    </div>
+    <figcaption data-en="Illustrative example">Пример условный</figcaption>
+   </figure>
+  </div>
+ </div>
+</dialog>
+<dialog class="project-dialog" id="primo" aria-labelledby="name-1">
+ <div class="inside">
+  <form method="dialog"><button class="close" aria-label="Закрыть" data-en-label="Close" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+  <div class="caption"><div class="where" data-en="MSU AI Center, ACM Multimedia 2026">Центр ИИ МГУ, ACM Multimedia 2026</div><h2 id="name-1">PRIMO</h2></div>
+  <div class="split">
+   <div class="description">
+    <p data-en="At the MSU AI Center and the Faculty of Computational Mathematics and Cybernetics at MSU, I’m developing a method for stitching sets of images from different scientific fields into panoramas. We work with geologists, biologists and metallurgists.">В Центре ИИ МГУ и на факультете ВМК МГУ я разрабатываю метод, собирающий панорамы из наборов кадров, снятых в разных областях науки. Мы работаем вместе с геологами, биологами и металлургами.</p>
+    <p data-en="Modern neural matchers find corresponding keypoints, nonlinear optimization aligns the frames in a shared coordinate system, and compositing corrects for exposure variations, vignetting and other imaging artifacts.">Современные нейросетевые мэтчеры находят соответствия ключевых точек, нелинейная оптимизация выравнивает кадры в единых координатах, а на этапе композитинга устраняются искажения съёмки — переменная экспозиция, виньетирование и т. д.</p>
+    <p data-en="Our work includes a paper at an A* conference, a Python library and a web demo.">По этой теме у нас есть статья на A*-конференции, библиотека для Python и веб-демо.</p>
+    <div class="project-resources">
+     <a href="https://doi.org/10.1145/3767308.3839008" data-en="Paper">Статья</a>
+     <a href="https://try-primo.com/" data-en="Demo">Демо</a>
+     <a href="https://github.com/Hilopio/PRIMO">GitHub</a>
+     <a href="https://pypi.org/project/primo-stitch/">PyPI</a>
+    </div>
+   </div>
+   <div class="stage sand">
+    <div class="primo-view" role="img" aria-label="Сборка панорамы гистологического среза из девяти снимков" data-en-label="Stitching nine images of a tissue section into a panorama" aria-describedby="primo-step">
+     <div class="primo-tiles">
+      <img src="../assets/projects/primo-histo/r000_c000.jpg" loading="lazy" alt="">
+      <img src="../assets/projects/primo-histo/r000_c001.jpg" loading="lazy" alt="">
+      <img src="../assets/projects/primo-histo/r000_c002.jpg" loading="lazy" alt="">
+      <img src="../assets/projects/primo-histo/r001_c000.jpg" loading="lazy" alt="">
+      <img src="../assets/projects/primo-histo/r001_c001.jpg" loading="lazy" alt="">
+      <img src="../assets/projects/primo-histo/r001_c002.jpg" loading="lazy" alt="">
+      <img src="../assets/projects/primo-histo/r002_c000.jpg" loading="lazy" alt="">
+      <img src="../assets/projects/primo-histo/r002_c001.jpg" loading="lazy" alt="">
+      <img src="../assets/projects/primo-histo/r002_c002.jpg" loading="lazy" alt="">
+     </div>
+     <img class="primo-collage" src="../assets/projects/primo-histo/collage.jpg" loading="lazy" alt="">
+     <img class="primo-result" src="../assets/projects/primo-histo/panorama.jpg?v=2" loading="lazy" alt="">
+    </div>
+    <div id="primo-step" aria-live="polite">
+     <div class="example" data-en="Nine images of the same tissue section. Adjacent images partially overlap.">Девять снимков одного среза. Соседние кадры частично перекрываются.</div>
+     <div class="example" hidden data-en="The images are aligned, but their brightness still varies.">Кадры совмещены, яркость ещё не выровнена.</div>
+     <div class="example" hidden data-en="Illumination correction and seam blending produce a single panorama.">После коррекции освещения и сглаживания швов получается единая панорама.</div>
+    </div>
+    <div class="switch" role="group" aria-label="Этап сборки панорамы" data-en-label="Panorama stitching stage">
+     <button aria-pressed="true" data-en="Before">До</button>
+     <button aria-pressed="false" data-en="Collage">Коллаж</button>
+     <button aria-pressed="false" data-en="Panorama">Панорама</button>
+    </div>
    </div>
   </div>
-  <div id="works">
-   <article class="spread" data-kind="research">
-    <div class="art primo"><img alt="" src="../primo.svg" width="72" height="48" loading="lazy"></div>
-    <div class="copy">
-     <div class="meta" data-en="MSU AI Center, ACM Multimedia 2026, Demo Track">Центр ИИ МГУ, ACM Multimedia 2026, Demo Track</div>
-     <h3>PRIMO</h3>
-     <p data-en="I built a tool for stitching microscopy images into panoramas. It uses neural networks to match features across images and can assemble up to 288 tiles, even when their order is unknown.">Разработал инструмент для сборки панорам из микроскопических снимков. Он находит общие точки на кадрах с помощью нейросетей и объединяет до 288 снимков, даже если порядок съёмки неизвестен.</p>
-     <p data-en="I maintain the Python library and desktop app. A lab at Moscow State University uses the web demo.">Поддерживаю Python-библиотеку и десктопное приложение. Веб-демо использует одна из лабораторий МГУ.</p>
-     <div class="refs"><a class="out" href="https://try-primo.com/" data-en="Demo">Демо</a><a class="out" href="https://github.com/Hilopio/PRIMO">GitHub</a><a class="out" href="https://doi.org/10.1145/3767308.3839008" data-en="Paper">Статья</a><a class="out" href="https://pypi.org/project/primo-stitch/">PyPI</a></div>
+ </div>
+</dialog>
+<dialog class="project-dialog" id="panomic" aria-labelledby="name-2">
+ <div class="inside">
+  <form method="dialog"><button class="close" aria-label="Закрыть" data-en-label="Close" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+  <div class="caption"><div class="where" data-en="Open data">Открытые данные</div><h2 id="name-2">PanoMic</h2></div>
+  <div class="split">
+   <div class="description">
+    <p data-en="While working on PRIMO, we collected a large set of tiles from different domains, including synthetic data. We used it to test our method and compare it with competing methods. The collection is now publicly available.">В процессе работы над PRIMO мы собрали большую коллекцию тайлов из разных доменов, включая синтетические данные. На ней мы тестировали наш метод и сравнивали его с конкурентами, а теперь коллекция опубликована.</p>
+    <div class="project-resources">
+     <a href="https://figshare.com/articles/dataset/PanoMic_A_Multi-domain_Microscopy_Panorama_Dataset/31069780/1">Figshare</a>
     </div>
-   </article>
-   <article class="spread" data-kind="work">
-    <div class="art alice"><img alt="" src="../alice.svg" width="72" height="48" loading="lazy"></div>
-    <div class="copy">
-     <div class="meta" data-en="Yandex, internship on the Alice team">Яндекс, стажировка в команде Алисы</div>
-     <h3 data-en="Teaching Alice when to call a tool">Когда Алисе нужен инструмент</h3>
-     <p data-en="I trained a model to decide when it needed an external tool to answer a user’s question. I generated and verified reference answers, ran supervised fine-tuning and compared models on a manually labeled dataset.">Научил модель определять, когда для ответа нужен внешний инструмент. Генерировал и проверял эталонные ответы на реплики пользователей, провёл SFT и сравнил модели на размеченной вручную выборке.</p>
-     <p data-en="Weighted recall on the validation set rose from 0.05 to 0.35 with no loss in precision or response quality.">Взвешенный recall на валидации вырос с 0,05 до 0,35 без снижения precision и качества ответов.</p>
+   </div>
+   <div class="viewer">
+    <div class="sample-frame">
+     <img class="sample" alt="">
+     <button type="button" data-step="-1" aria-label="Предыдущий кадр" data-en-label="Previous image"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+     <button type="button" data-step="1" aria-label="Следующий кадр" data-en-label="Next image"><svg aria-hidden="true"><use href="#forward"/></svg></button>
     </div>
-   </article>
-   <article class="spread" data-kind="research">
-    <div class="art data"><img alt="" src="../data.svg" width="72" height="48" loading="lazy"></div>
-    <div class="copy">
-     <div class="meta" data-en="Microscopy, open data">Микроскопия, открытые данные</div>
-     <h3>PanoMic</h3>
-     <p data-en="My colleagues and I released 5,549 images for evaluating panorama stitching methods. The dataset includes geological samples, electron microscopy images and synthetic scenes.">Вместе с коллегами опубликовал 5 549 изображений для проверки методов сборки панорам. В набор вошли снимки геологических образцов, данные электронной микроскопии и синтетические сцены.</p>
-     <div class="refs"><a class="out" href="https://doi.org/10.6084/m9.figshare.31069780.v1" data-en="Dataset on Figshare">Данные на Figshare</a></div>
-    </div>
-   </article>
-   <article class="spread" data-kind="experiment">
-    <div class="art terminal"><img alt="" src="../terminal.svg" width="72" height="48" loading="lazy"></div>
-    <div class="copy">
-     <div class="meta" data-en="Personal project, prototype">Личный проект, прототип</div>
-     <h3 data-en="T-Investments integration">Интеграция с Т‑Инвестициями</h3>
-     <p data-en="I built a service with FastAPI and PostgreSQL, scheduled jobs with Airflow and used Docker for deployment. I tested the prototype locally without placing live trades.">Собрал сервис на FastAPI и PostgreSQL. Для запуска задач по расписанию использовал Airflow, для развёртывания — Docker. Тестировал прототип локально без реальных сделок.</p>
-    </div>
-   </article>
-  </div>
+    <p aria-live="polite"></p>
+    <div class="strip">
+   <button data-description="Геологические аншлифы в отражённом свете, 60 панорам" data-en-description="Polished geological sections in reflected light, 60 panoramas"><img loading="lazy" src="../assets/projects/panomic_geo_tile.png" alt="">Geo</button>
+   <button data-description="Большие аншлифы с нерегулярным расположением кадров, 10 панорам" data-en-description="Large geological sections with irregular tile layouts, 10 panoramas"><img loading="lazy" src="../assets/projects/geobig.jpg" alt="">GeoBig</button>
+   <button data-description="Металлы под электронным микроскопом, 8 панорам" data-en-description="Scanning electron microscopy of metals, 8 panoramas"><img loading="lazy" src="../assets/projects/panomic_metal_tile.png" alt="">Metal</button>
+   <button data-description="Синтетические изображения, 60 панорам" data-en-description="Synthetic images, 60 panoramas"><img loading="lazy" src="../assets/projects/panomic_synth_tile.png" alt="">Synth</button>
+  </div></div></div></div></dialog>
  </section>
  <footer><a href="#site"><span data-en="Back to top">Наверх </span><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 11l6-6 6 6"/></svg></a><a href="mailto:Nickolaev.Gleb03@yandex.ru">Nickolaev.Gleb03@yandex.ru</a></footer>
 </div>
