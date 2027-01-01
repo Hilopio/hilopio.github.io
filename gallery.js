@@ -186,6 +186,7 @@ $('.scroll').addEventListener('click',e=>{
  e.preventDefault();
  history.pushState(null,'','#projects');
  syncPanel();
+ $('#projects h2').focus({preventScroll:true});
  $('#projects').scrollIntoView();
 });
 function closePanel(){

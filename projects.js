@@ -41,7 +41,12 @@ function syncProject(){
   if(dialog.id!==id){
    if(dialog.open){
     dialog.close()
-    card.focus({preventScroll:true})
+    // History traversal can reset focus after popstate has finished.
+    requestAnimationFrame(()=>{
+     if(!document.querySelector('dialog[open]')&&document.activeElement===document.body){
+      card.focus({preventScroll:true})
+     }
+    })
    }
    continue
   }
