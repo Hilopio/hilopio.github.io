@@ -58,7 +58,6 @@ article{border-top:var(--rule);padding:38px 0 44px}
 .alice{background:linear-gradient(165deg,#c1b6ec,#f7d8e3 75%,#ffe5d4)}
 .data{background:linear-gradient(170deg,#b2d8d9,#e7f2de 72%,#fcf2c5)}
 .terminal{background:linear-gradient(160deg,#b6d2fb,#e1f4fb)}
-.bandit{background:linear-gradient(155deg,#f3bcc5,#ffe9bf 82%)}
 .meta{font-size:14px;margin-bottom:6px;font-weight:460}
 h3{font-size:clamp(24px,2vw,31px);line-height:1.18;font-weight:550;letter-spacing:-.042em}
 .copy p{margin-top:12px}
