@@ -7,7 +7,7 @@ function landscape(W=512){
  const mapX=x=>x<182+L?x-L:x>438+R?x-R:182+(x-182-L)*256/span;
  const bg=new Uint8Array(W*H),frame=bg.slice(),fg=bg.slice(),front=[],moving=[];
  const mask=new Uint8Array(W*H);
- let g=bg,t=0,seed=1459,birdCount=3,cableOffset=0;
+ let g=bg,t=0,seed=1459,birdCount=3,cableOffset=0,lights=false;
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  function dot(x,y,c=1){
    x=round(x);y=round(y);
@@ -91,6 +91,10 @@ function landscape(W=512){
        const y=height(x);
        const a=x-(w-1)/2;
        sprite(a,y,car);
+       if(lights){
+         bar(a+1,y+5,3,3,2);
+         bar(a+5,y+5,3,3,2);
+       }
      }
    });
  }
@@ -239,6 +243,7 @@ function landscape(W=512){
        dot(left,deck+k);dot(right,deck+k);
      }
      box(stern,roof,bow-stern+1,windows+2);
+     if(lights)bar(stern+1,roof+1,bow-stern-1,windows,2);
      const panes=min(6,floor((bow-stern)/2));
      for(let j=1;j<panes;j++)bar(stern+round((bow-stern)*j/panes),roof+1,1,windows);
      bar(stern-1,roof,bow-stern+3);
@@ -293,8 +298,8 @@ function landscape(W=512){
  cable([[hillX+12,hillY+4],[hillX+33,hillY+4],west,east,
         [riverX+1,riverY+3],[riverX+22,riverY+3]],10*256/span,round(span/5),14);
  for(let i=0;i<fg.length;i++)if(mask[i])front.push(i);
- return {W,H,draw(time,birds=3,travel=time){
-   birdCount=birds;cableOffset=travel;
+ return {W,H,draw(time,birds=3,travel=time,lit=false){
+   birdCount=birds;cableOffset=travel;lights=lit;
    frame.set(bg);g=frame;t=time;
    for(const f of moving)f();
    hillStation(hillX,hillY);riverStation(riverX,riverY);

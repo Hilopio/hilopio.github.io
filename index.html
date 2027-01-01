@@ -7,11 +7,12 @@
 <link rel="canonical" href="https://hilopio.github.io/">
 <meta name="description" data-en-content="Gleb Nikolaev. Machine learning research and engineering, language and multimodal models, computer vision. Projects, skills and contact information." content="Глеб Николаев. Исследования и разработка в машинном обучении, языковые и мультимодальные модели, компьютерное зрение. Проекты, навыки и контакты.">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <link rel="stylesheet" href="projects.css?v=4">
 <script defer src="grids.js"></script>
-<script defer src="scenes.js"></script>
-<script defer src="gallery.js?v=5"></script>
+<script defer src="scenes.js?v=2"></script>
+<script defer src="sky.js?v=1"></script>
+<script defer src="gallery.js?v=6"></script>
 <script defer src="projects.js?v=3"></script>
 <script defer src="analytics.js?v=4"></script>
 </head>
@@ -85,15 +86,26 @@
   </div>
   <p class="secret" data-en="A random click, a sense of symmetry, or a peek at the source code — whatever brought you here, you’re in charge now.">Случайный клик, чувство симметрии или код страницы — что бы тебя сюда ни привело, теперь ты тут главный.</p>
   <div class="daylight">
-   <label for="time-of-day" data-en="Time of day">Время суток</label>
-   <div class="stops">
-    <input id="time-of-day" type="range" min="0" max="3" step="1" value="0">
+   <div class="clock-row">
+    <label for="time-of-day" data-en="Time of day">Время суток</label>
+    <span><time id="sky-clock"></time> <span data-en="MSK">МСК</span></span>
+   </div>
+   <input id="time-of-day" type="range" min="0" max="1440" step="1" value="720">
     <div class="times">
-     <button type="button" tabindex="-1" data-en="Morning">Утро</button>
-     <button type="button" tabindex="-1" data-en="Day">День</button>
-     <button type="button" tabindex="-1" data-en="Evening">Вечер</button>
-     <button type="button" tabindex="-1" data-en="Night">Ночь</button>
+     <button type="button" tabindex="-1" data-minute="0">00:00</button>
+     <button type="button" tabindex="-1" data-minute="240">04:00</button>
+     <button type="button" tabindex="-1" data-minute="480">08:00</button>
+     <button type="button" tabindex="-1" data-minute="720">12:00</button>
+     <button type="button" tabindex="-1" data-minute="960">16:00</button>
+     <button type="button" tabindex="-1" data-minute="1200">20:00</button>
+     <button type="button" tabindex="-1" data-minute="1440">24:00</button>
     </div>
+   <div class="clock-actions">
+    <button type="button" id="sky-now" data-en="Now in Moscow">Сейчас в Москве</button>
+    <button type="button" id="sky-cycle">
+     <span data-en="Day in 24 s">Сутки за 24 с</span>
+     <span hidden data-en="Pause">Пауза</span>
+    </button>
    </div>
   </div>
   <div class="setting">
@@ -117,9 +129,6 @@
 
  <figure><canvas role="img" data-en-label="Sparrow Hills, Moscow State University, the cable car and a boat on the Moskva River" aria-label="Воробьёвы горы, МГУ, канатная дорога и теплоход на Москве-реке"></canvas></figure>
 </section>
- <dialog id="night" aria-label="Ночь" data-en-label="Night">
-  <button type="button" aria-label="Вернуть свет" data-en-label="Turn the lights back on" autofocus></button>
- </dialog>
  <dialog id="about" aria-labelledby="about-title">
   <div class="sheet">
    <div class="sheet-heading">

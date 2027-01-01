@@ -34,34 +34,63 @@ for(const button of languages){
  };
 }
 const item={scene:null,time:0,prev:null,travel:0};
-// Every visit starts with the original morning scene.
-const controls=$('#controls'),trigger=$('#open-controls'),night=$('#night');
-const clock=$('#time-of-day'),times=[...controls.querySelectorAll('.times button')];
+const controls=$('#controls'),trigger=$('#open-controls');
+const clock=$('#time-of-day'),readout=$('#sky-clock');
+const liveButton=$('#sky-now'),cycleButton=$('#sky-cycle');
 const birdInput=$('#birds'),speedInput=$('#cable-speed');
+let skyMode='live',sun,minute=0,skyTimer,cycleStart,cycleMinute,heroVisible=true;
 
 function timeLabel(){
- const stop=Number(clock.value);
- clock.setAttribute('aria-valuetext',times[stop].textContent);
- times.forEach((button,i)=>button.classList.toggle('selected',i===stop));
+ const pad=n=>String(n).padStart(2,'0');
+ const t=Math.floor(minute);
+ readout.textContent=pad(Math.floor(t/60))+':'+pad(t%60);
+ clock.setAttribute('aria-valuetext',readout.textContent+(document.documentElement.lang==='en'?' MSK':' МСК'));
 }
-function setTime(stop){
- clock.value=stop;
- timeLabel();
- if(stop===3){
-   night.showModal();
-   play();
- }else{
-   hero.dataset.sky=['morning','day','evening'][stop];
+function drawSky(){
+ const sky=skyAt(sun,minute);
+ hero.style.background=sky.background;
+ hero.style.setProperty('--stars',sky.stars.toFixed(3));
+ hero.classList.toggle('dark-sky',sky.dark);
+ hero.classList.toggle('dim-header',sky.dimHeader);
+ if(item.lights!==sky.lights){
+   item.lights=sky.lights;
+   if(item.scene)paint(item,canvas,item.pitch);
  }
+ clock.value=Math.floor(minute);
+ timeLabel();
 }
-clock.oninput=timeLabel;
-clock.onchange=()=>setTime(Number(clock.value));
-times.forEach((button,i)=>button.onclick=()=>setTime(i));
-night.querySelector('button').onclick=()=>night.close();
-night.onclose=()=>{
- setTime(['morning','day','evening'].indexOf(hero.dataset.sky));
- play();
-};
+function updateSky(){
+ clearTimeout(skyTimer);
+ if(skyMode==='live'){
+   sun=moscowSun(Date.now());
+   minute=sun.minute;
+   clock.style.setProperty('--rise',sun.rise/14.4+'%');
+   clock.style.setProperty('--set',sun.set/14.4+'%');
+   if(!document.hidden)skyTimer=setTimeout(updateSky,60000-Date.now()%60000+10);
+ }else if(skyMode==='cycle'){
+   minute=(cycleMinute+(performance.now()-cycleStart)*1440/24000)%1440;
+   if(!document.hidden&&heroVisible)skyTimer=setTimeout(updateSky,40);
+ }
+ drawSky();
+}
+function setSkyMode(mode,value=minute){
+ skyMode=mode;
+ minute=value;
+ const fast=mode==='cycle';
+ if(fast){cycleStart=performance.now();cycleMinute=minute}
+ liveButton.setAttribute('aria-pressed',String(mode==='live'));
+ cycleButton.setAttribute('aria-pressed',String(fast));
+ cycleButton.firstElementChild.hidden=fast;
+ cycleButton.lastElementChild.hidden=!fast;
+ updateSky();
+}
+clock.oninput=()=>setSkyMode('manual',clock.valueAsNumber);
+for(const button of controls.querySelectorAll('[data-minute]')){
+ button.onclick=()=>setSkyMode('manual',Number(button.dataset.minute));
+}
+liveButton.onclick=()=>setSkyMode('live');
+cycleButton.onclick=()=>setSkyMode(skyMode==='cycle'?'manual':'cycle');
+
 function bindNumber(input,key,precision){
  const minus=input.previousElementSibling,plus=input.nextElementSibling;
  const min=Number(input.min),max=Number(input.max);
@@ -87,7 +116,7 @@ function bindNumber(input,key,precision){
 const resetBirds=bindNumber(birdInput,'birds',0);
 const resetSpeed=bindNumber(speedInput,'speed',1);
 function resetControls(){
- setTime(0);resetBirds();resetSpeed();
+ setSkyMode('live');resetBirds();resetSpeed();
 }
 $('#reset-controls').onclick=resetControls;
 
@@ -103,14 +132,14 @@ trigger.onclick=()=>{
 };
 $('#close-controls').onclick=()=>closeControls();
 document.addEventListener('click',e=>{
- if(!controls.open||night.open||night.contains(e.target))return;
+ if(!controls.open)return;
  if(controls.contains(e.target)||trigger.contains(e.target))return;
  if(!e.target.closest('header .language,#pause'))closeControls(false);
 });
 
 function paint(item,canvas,pitch){
  const {W,H,draw}=item.scene,c=canvas.getContext('2d');
- const cells=draw(item.time,item.birds,item.travel),prev=item.prev;
+ const cells=draw(item.time,item.birds,item.travel,item.lights),prev=item.prev;
  const gap=pitch>=5?Math.max(1,Math.round(pitch/10)):pitch===4?.5:pitch===3?.32:pitch===2?.14:0;
  const pad=Math.floor(gap/2);
  if(!prev)c.clearRect(0,0,canvas.width,canvas.height);
@@ -120,7 +149,10 @@ function paint(item,canvas,pitch){
    if(prev?prev[i]===filled:!filled)continue;
    // Mirror the scene for the east-facing panorama.
    const x=(W-1-i%W)*pitch,y=Math.floor(i/W)*pitch;
-   if(filled)c.fillRect(x+pad,y+pad,pitch-gap,pitch-gap);
+   if(filled){
+     c.fillStyle=filled===2?'#ffde81':'#000';
+     c.fillRect(x+pad,y+pad,pitch-gap,pitch-gap);
+   }
    else c.clearRect(x,y,pitch,pitch);
  }
  if(prev)prev.set(cells);else item.prev=cells.slice();
@@ -252,7 +284,7 @@ function pauseLabel(){
 function play(){
  pauseLabel();
  clearTimeout(timer);
- if(!playing||document.hidden||!active||night.open)return;
+ if(!playing||document.hidden||!active)return;
  stamp=performance.now();timer=setTimeout(tick,80);
 }
 function tick(){
@@ -261,11 +293,14 @@ function tick(){
  item.time+=dt;paint(item,canvas,item.pitch);
  timer=setTimeout(tick,76);
 }
-$('#pause').onclick=()=>{playing=!playing;play()};
+$('#pause').onclick=()=>{
+ if(skyMode==='cycle')setSkyMode('manual');
+ playing=!playing;play();
+};
 
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
- if(night.open)return;
+
  if(controls.open&&e.key==='Escape'){closeControls();return}
  if(panel.open){
    if(splitView.matches&&e.key==='Escape')closePanel();
@@ -278,8 +313,13 @@ new IntersectionObserver(([entry])=>{
  active=entry.intersectionRatio>=.01;
  play();
 },{threshold:.01}).observe(figure);
+new IntersectionObserver(([entry])=>{
+ heroVisible=entry.isIntersecting;
+ if(skyMode==='cycle')updateSky();
+}).observe(hero);
 media.addEventListener('change',()=>{playing=!media.matches;play()});
 document.addEventListener('visibilitychange',play);
+document.addEventListener('visibilitychange',updateSky);
 addEventListener('resize',()=>fit(item));
 let initialLanguage='ru';
 try{if(localStorage.getItem('hilopio.lang')==='en')initialLanguage='en'}catch{}
