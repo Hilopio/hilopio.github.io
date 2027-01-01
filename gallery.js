@@ -189,9 +189,10 @@ function syncPanel(){
  if(!show){
    if(panel.open){
      panel.close();
-     aboutButton.focus({preventScroll:true});
-     // Apply this after the browser restores the previous fragment.
      const y=history.state?.profileReturnY;
+     const toProjects=location.hash==='#projects'&&!Number.isFinite(y);
+     (toProjects?$('#projects h2'):aboutButton).focus({preventScroll:true});
+     // Apply this after the browser restores the previous fragment.
      if(Number.isFinite(y))requestAnimationFrame(()=>{
        if(!panel.open)window.scrollTo({top:y,behavior:'instant'});
      });
@@ -218,7 +219,6 @@ $('.scroll').addEventListener('click',e=>{
  e.preventDefault();
  history.pushState(null,'','#projects');
  syncPanel();
- $('#projects h2').focus({preventScroll:true});
  $('#projects').scrollIntoView();
 });
 function closePanel(){
@@ -294,8 +294,11 @@ function tick(){
  timer=setTimeout(tick,76);
 }
 $('#pause').onclick=()=>{
- if(skyMode==='cycle')setSkyMode('manual');
- playing=!playing;play();
+ playing=!playing;
+ // Resume only a cycle paused here. A choice in the panel takes precedence.
+ if(!playing&&skyMode==='cycle')setSkyMode('paused');
+ else if(playing&&skyMode==='paused')setSkyMode('cycle');
+ play();
 };
 
 addEventListener('keydown',e=>{
