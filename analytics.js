@@ -66,7 +66,7 @@
     link.hostname === 't.me' ? 'telegram' : 'github';
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (link?.matches('.contact-pair a, footer a[href^="mailto:"]')) {
+    if (link?.matches('.contact-pair a')) {
       track('click-' + contactName(link));
     } else if (link?.matches('#projects .project-resources a')) {
       const id = link.closest('dialog').id;

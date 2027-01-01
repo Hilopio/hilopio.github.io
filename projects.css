@@ -1,4 +1,4 @@
-#projects{--gap:clamp(14px,1.8vw,22px);padding-bottom:clamp(40px,7svh,80px)}
+#projects{--gap:clamp(14px,1.8vw,22px);padding-bottom:var(--gap)}
 #projects>h2{margin-bottom:0}
 .project-intro{margin:12px 0 26px;color:#334054;line-height:1.5;text-wrap:pretty;font-size:clamp(16px,1.25vw,18px)}
 .project-dialog{border:0;letter-spacing:normal;font-size:14px;line-height:1.5}

@@ -12,7 +12,7 @@ body{margin:0;color:var(--ink);font:440 14px/1.5 Inter,Arial,sans-serif}
             radial-gradient(ellipse 64% 59% at 99% 55%,#cfb8fa8a,transparent),
             linear-gradient(#90b8eb,#c9ddf6 33%,#f3e5ee 58%,#ffcdb4 78%,#ffefd2 90%,#e1e9ed);
 }
-header,.language,.links,.links a,footer,footer a{display:flex;align-items:center}
+header,.language,.links,.links a{display:flex;align-items:center}
 header{height:clamp(56px,8svh,85px);padding:0 var(--edge);justify-content:flex-end;gap:15px}
 button,a{font:inherit;color:inherit;background:none;padding:0;cursor:pointer;text-decoration:none;border:none}
 button{color:#233249;min-height:42px}
@@ -39,14 +39,12 @@ h1{font-size:clamp(38px,4.6vw,74px);letter-spacing:-.064em;font-weight:555;line-
 .scroll svg{transition:transform .18s}
 .scroll:hover svg{transform:translateY(4px)}
 figure{flex:none}
-.page{--rule:1px solid #d8dce2;margin:0 auto;width:min(994px,100% - var(--edge)*2);font-size:clamp(16px,1.15vw,18px);letter-spacing:-.018em;line-height:1.6}
+.page{margin:0 auto;width:min(994px,100% - var(--edge)*2);font-size:clamp(16px,1.15vw,18px);letter-spacing:-.018em;line-height:1.6}
 h2{font-size:clamp(31px,3vw,44px);line-height:1.06;font-weight:545;letter-spacing:-.052em}
 .out{display:inline-block;font-size:.88em;font-weight:510;color:#274d83}
 .out::after{content:" ↗";white-space:nowrap}
-#projects{margin-top:clamp(54px,9svh,100px);min-height:82svh}
+#projects{margin-top:clamp(54px,9svh,100px)}
 h3{font-size:clamp(24px,2vw,31px);line-height:1.18;font-weight:550;letter-spacing:-.042em}
-footer{justify-content:space-between;border-top:var(--rule);padding:28px 0 44px;font-size:14px}
-footer a{gap:6px;min-height:40px}
 @media(max-width:700px){
  header{font-size:13px}
  h2{margin-bottom:26px}
@@ -54,10 +52,6 @@ footer a{gap:6px;min-height:40px}
 }
 @media(max-width:500px){
  header{padding:0 16px}
- footer{font-size:13px}
-}
-@media(max-width:365px){
- footer{font-size:12px}
 }
 @media(max-height:590px){
  header{height:44px}
