@@ -63,7 +63,8 @@
   });
   observer.observe(projects);
   const contactName = link => link.protocol === 'mailto:' ? 'email' :
-    link.hostname === 't.me' ? 'telegram' : 'github';
+    link.hostname === 't.me' ? 'telegram' :
+    link.hostname === 'scholar.google.com' ? 'scholar' : 'github';
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (link?.matches('.contact-pair a')) {

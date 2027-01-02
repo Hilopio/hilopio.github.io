@@ -296,16 +296,15 @@ html:has(#about[open]){overflow:hidden}
  .contact-pair:first-child .contact-tip{left:0;transform:none}
  .contact-pair:last-child .contact-tip{right:0;left:auto;transform:none}
 }
-@media(max-width:760px){
- #bio .links{display:grid;grid-template-columns:repeat(3,auto);justify-content:stretch;max-width:352px;gap:clamp(6px,2vw,9px)}
+@media(max-width:840px){
+ #bio .links{display:grid;grid-template-columns:repeat(4,auto);justify-content:stretch;gap:6px}
  #bio .contact-pair a{flex:auto;font-size:13px;padding:0 4px;gap:4px}
 }
-@media(max-width:379px){
- .contact-pair a svg{display:none}
-}
-@media(max-width:340px){
- #bio .links{gap:5px}
- #bio .contact-pair a{padding:0 2px}
- .contact-pair button{width:27px}
+@media(max-width:500px){
+ #bio .links{grid-template-columns:1fr 1fr;gap:12px}
+ .contact-pair{height:36px}
+ .contact-pair button{width:36px}
+ .contact-pair :is(a,button)::after{inset:-5px 0}
+ .contact-tip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
 
